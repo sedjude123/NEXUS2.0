@@ -13,6 +13,10 @@ A responsive, browser-based global public-data dashboard with a neon-blue comman
 
 No build step or private API key is required for the browser edition.
 
+## Deploy with Docker
+
+Build the included Dockerfile and run the container. It serves the static browser app with nginx and listens on port `10000` by default, or on the `PORT` environment variable when provided by the hosting platform.
+
 ## Final interface features
 
 - Responsive desktop and mobile navigation.
