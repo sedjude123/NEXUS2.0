@@ -1,0 +1,17 @@
+PROJECT NEXUS — GLOBAL OPERATIONS MONITOR
+Created by Sedric Jude
+
+Copyright © 2026 Sedric Jude. All rights reserved.
+
+The original source code, original interface composition, project-specific styling,
+documentation and original content in this distribution are attributed to Sedric Jude.
+No ownership is claimed over third-party software, libraries, map tiles, data,
+trademarks or services. Those remain subject to their respective licences and terms.
+
+Third-party components and data sources include Leaflet, satellite.js, OpenStreetMap,
+CARTO, adsb.lol, CelesTrak and GDELT. Consult their respective licence and attribution
+requirements before redistribution or commercial use.
+
+Public-data information may be incomplete, delayed or unavailable. This application
+is an educational information-visualisation project and is not intended for safety-
+critical, navigation, surveillance or operational decision-making.
