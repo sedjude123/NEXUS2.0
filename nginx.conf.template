@@ -4,6 +4,32 @@ server {
 
     root /usr/share/nginx/html;
     index index.html;
+    resolver ${NGINX_RESOLVER} valid=60s ipv6=off;
+
+    location = /api/aircraft {
+        set $adsb_host api.adsb.lol;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $adsb_host;
+        proxy_set_header Accept application/json;
+        proxy_set_header User-Agent "ProjectNexus/1.0";
+        proxy_pass https://$adsb_host/v2/point/20/15/250;
+    }
+
+    location = /api/satellites {
+        set $satellites_host celestrak.org;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $satellites_host;
+        proxy_set_header User-Agent "ProjectNexus/1.0";
+        proxy_pass https://$satellites_host/NORAD/elements/gp.php?$args;
+    }
+
+    location = /api/news {
+        set $news_host news.google.com;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $news_host;
+        proxy_set_header User-Agent "ProjectNexus/1.0";
+        proxy_pass https://$news_host/rss/search?q=world%20OR%20technology%20OR%20science&hl=en-US&gl=US&ceid=US:en;
+    }
 
     location / {
         try_files $uri $uri/ =404;

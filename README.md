@@ -15,7 +15,7 @@ No build step or private API key is required for the browser edition.
 
 ## Deploy with Docker
 
-Build the included Dockerfile and run the container. It serves the static browser app with nginx and listens on port `10000` by default, or on the `PORT` environment variable when provided by the hosting platform.
+Build the included Dockerfile and run the container. Nginx serves the static browser app and proxies its ADS-B, CelesTrak and Google News requests through same-origin routes to avoid browser CORS restrictions. It listens on port `10000` by default, or on the `PORT` environment variable when provided by the hosting platform.
 
 ## Final interface features
 
@@ -27,15 +27,15 @@ Build the included Dockerfile and run the container. It serves the static browse
 - Public satellite TLE catalogue retrieval from CelesTrak, with approximate map positions propagated using satellite.js.
 - Public aircraft reports from adsb.lol.
 - Live provider status indicators; unavailable feeds are shown as unavailable rather than replaced with fabricated records.
-- Public news headlines from GDELT.
+- Public news headlines from Google News RSS.
 - Camera source directory, local assistant guidance, settings and reduced-motion preference.
 - Map marker rendering is capped to keep the interface responsive on ordinary devices.
 
 ## Data accuracy and limitations
 
-- Aircraft coverage depends on public ADS-B receiver coverage and the configured adsb.lol point query; it is not a complete global air picture.
+- Aircraft coverage depends on public ADS-B receiver coverage and is limited to a 250-nautical-mile radius around the configured point; it is not a complete global air picture.
 - Satellite positions are approximate and calculated from public TLE elements. Accuracy decreases as the elements age. They are not suitable for operational or safety decisions.
-- Public endpoint availability, CORS policy, network speed and rate limits can affect data loading. Provider health reflects the latest request outcome, not a guarantee of continuous uptime.
+- Public endpoint availability, network speed and rate limits can affect data loading. The proxied public feeds do not require API keys; provider health reflects the latest request outcome, not a guarantee of continuous uptime.
 - Place search requires internet access and is subject to the Nominatim usage policy.
 - Maritime live AIS, authenticated camera feeds, protected AI services and persistent server-side history are not included in this static browser edition. Do not present them as live capabilities until a secure backend and provider credentials are configured.
 - The browser edition does not contain secret credentials. Do not add private API keys to client-side JavaScript.
@@ -50,4 +50,4 @@ Build the included Dockerfile and run the container. It serves the static browse
 
 ## Third-party services and licences
 
-This project uses Leaflet, satellite.js, OpenStreetMap/Nominatim, CARTO map tiles, adsb.lol, CelesTrak and GDELT. Their names, services, data and licences remain their respective owners' property. Review each provider's current terms, attribution requirements and usage limits before public or commercial deployment.
+This project uses Leaflet, satellite.js, OpenStreetMap/Nominatim, CARTO map tiles, adsb.lol, CelesTrak and Google News RSS. Their names, services, data and licences remain their respective owners' property. Review each provider's current terms, attribution requirements and usage limits before public or commercial deployment.
